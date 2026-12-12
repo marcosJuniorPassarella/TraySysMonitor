@@ -1,0 +1,11 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio / user files
+.vs/
+*.user
+*.suo
+
+# Preview images generated at runtime
+docs/*.tmp
