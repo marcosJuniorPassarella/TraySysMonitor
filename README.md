@@ -29,7 +29,16 @@ Monitor leve de **temperatura da CPU** e **uso de CPU** em tempo real, direto na
 | SDK, compilador extra ou Visual Studio | **Não** — o `csc.exe` do Windows é usado |
 | Permissão de administrador | **Não** |
 
-## Instalação detalhada
+## Instalação rápida (sem compilar)
+
+1. Baixe o [TraySysMonitor.exe](https://github.com/marcosJuniorPassarella/TraySysMonitor/releases/latest/download/TraySysMonitor.exe).
+2. Execute o arquivo (Windows 10/11; o .NET Framework 4.x já vem no sistema).
+3. Se o ícone não aparecer, ative-o em **Configurações > Personalização > Barra de tarefas > Ícones da bandeja do sistema**.
+4. Para iniciar com o Windows: botão direito no ícone > **Iniciar com o Windows**.
+
+> O executável não tem assinatura digital; o SmartScreen pode pedir **Mais informações > Executar assim mesmo**.
+
+## Instalação detalhada (compilando o código)
 
 ### 1. Obter o código
 

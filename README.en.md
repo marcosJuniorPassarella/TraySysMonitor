@@ -29,7 +29,16 @@ A lightweight **CPU temperature** and **CPU usage** monitor in real time, right 
 | SDK, extra compiler or Visual Studio | **No** — the Windows `csc.exe` is used |
 | Administrator rights | **No** |
 
-## Detailed installation
+## Quick install (no build)
+
+1. Download [TraySysMonitor.exe](https://github.com/marcosJuniorPassarella/TraySysMonitor/releases/latest/download/TraySysMonitor.exe).
+2. Run the file (Windows 10/11; .NET Framework 4.x is bundled with the OS).
+3. If the icon does not show, enable it in **Settings > Personalization > Taskbar > Other system tray icons**.
+4. To start with Windows: right-click the icon > **Iniciar com o Windows**.
+
+> The executable is not digitally signed; SmartScreen may ask for **More info > Run anyway**.
+
+## Detailed installation (building from source)
 
 ### 1. Get the code
 
