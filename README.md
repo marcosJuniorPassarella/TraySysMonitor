@@ -4,7 +4,7 @@
 
 Monitor leve de **temperatura da CPU** e **uso de CPU** em tempo real, direto na área de notificação da barra de tarefas do Windows.
 
-[English version](README.en.md)
+**Site:** https://marcosjuniorpassarella.github.io/TraySysMonitor/ · [English version](README.en.md)
 
 ![Prévia dos ícones](docs/icon-preview.png)
 
@@ -223,6 +223,29 @@ TraySysMonitor/
 O `test.ps1` valida, entre outras coisas, que CPU 100% nunca desenha `-0`, que temperatura 100 °C é limitada a 99 e que o estado sem sensor difere de 0 °C.
 
 Contribuições são bem-vindas: abra uma issue ou um pull request.
+
+## Perguntas frequentes
+
+**Como ver a temperatura da CPU na barra de tarefas do Windows 11?**
+Instale o TraySysMonitor (instalação rápida ou compilando) e ele mostra a temperatura em dígitos e o uso de CPU como barra no ícone da bandeja. Se o ícone ficar oculto, ative-o em **Configurações > Personalização > Barra de tarefas > Ícones da bandeja do sistema**.
+
+**O app precisa de administrador ou driver?**
+Não. Ele lê a zona térmica ACPI que o Windows expõe via WMI, sem driver, serviço ou privilégios elevados.
+
+**Quanto de RAM e CPU ele consome?**
+Cerca de 7 MB residentes após o trim automático (23 MB privados) e ~0% de CPU.
+
+**Funciona no Windows 10?**
+Sim, em Windows 10 e 11.
+
+**Como iniciar com o Windows?**
+Botão direito no ícone > **Iniciar com o Windows**. O `install.ps1` também configura.
+
+**De onde vem a temperatura?**
+Da zona térmica ACPI mais quente exposta pelo Windows. É uma leitura do sistema, não o Tctl exato do processador, e pode variar conforme o firmware.
+
+**Qual a diferença para HWiNFO, Core Temp ou Rainmeter?**
+Essas ferramentas têm muito mais sensores, gráficos e personalização. O TraySysMonitor faz uma coisa só, com o mínimo de recursos: temperatura e CPU em um ícone, para ficar rodando o dia inteiro.
 
 ## Licença
 

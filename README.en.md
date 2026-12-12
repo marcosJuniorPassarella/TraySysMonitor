@@ -4,7 +4,7 @@
 
 A lightweight **CPU temperature** and **CPU usage** monitor in real time, right in the Windows taskbar notification area.
 
-[Versão em português](README.md)
+**Website:** https://marcosjuniorpassarella.github.io/TraySysMonitor/en/ · [Versão em português](README.md)
 
 ![Icon preview](docs/icon-preview.png)
 
@@ -225,6 +225,29 @@ TraySysMonitor/
 Among other things, `test.ps1` checks that 100% CPU never draws `-0`, that 100 °C is clamped to 99, and that the no-sensor state differs from 0 °C.
 
 Contributions are welcome: open an issue or a pull request.
+
+## Frequently asked questions
+
+**How to see CPU temperature in the Windows 11 taskbar?**
+Install TraySysMonitor (quick install or build from source) and it shows the temperature as digits and CPU usage as a bar in the tray icon. If the icon is hidden, enable it in **Settings > Personalization > Taskbar > Other system tray icons**.
+
+**Does it need administrator rights or a driver?**
+No. It reads the ACPI thermal zone exposed by Windows through WMI, with no driver, service, or elevated privileges.
+
+**How much RAM and CPU does it use?**
+About 7 MB resident after the automatic trim (23 MB private) and ~0% CPU.
+
+**Does it work on Windows 10?**
+Yes, on Windows 10 and 11.
+
+**How do I start it with Windows?**
+Right-click the icon > **Iniciar com o Windows** (Start with Windows). `install.ps1` also configures it.
+
+**Where does the temperature come from?**
+From the hottest ACPI thermal zone exposed by Windows. It is a system reading, not the exact CPU Tctl, and may vary by firmware.
+
+**How is it different from HWiNFO, Core Temp, or Rainmeter?**
+Those tools have many more sensors, graphs, and customization. TraySysMonitor does one thing with minimal resources: temperature and CPU in one icon, meant to run all day.
 
 ## License
 

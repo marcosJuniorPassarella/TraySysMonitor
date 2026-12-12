@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraySysMonitor - CPU temperature and usage in the Windows taskbar</title>
+  <meta name="description" content="Lightweight Windows 10/11 monitor that shows CPU temperature and CPU usage in real time in the system tray. Free, no administrator, no driver, and no network access.">
+  <link rel="canonical" href="https://marcosjuniorpassarella.github.io/TraySysMonitor/en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://marcosjuniorpassarella.github.io/TraySysMonitor/">
+  <link rel="alternate" hreflang="en" href="https://marcosjuniorpassarella.github.io/TraySysMonitor/en/">
+  <link rel="alternate" hreflang="x-default" href="https://marcosjuniorpassarella.github.io/TraySysMonitor/">
+  <link rel="stylesheet" href="../styles.css">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TraySysMonitor">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="TraySysMonitor - CPU temperature and usage in the Windows taskbar">
+  <meta property="og:description" content="Lightweight Windows 10/11 monitor: real-time CPU temperature and CPU usage in the tray. Free, no admin and no driver.">
+  <meta property="og:url" content="https://marcosjuniorpassarella.github.io/TraySysMonitor/en/">
+  <meta property="og:image" content="https://marcosjuniorpassarella.github.io/TraySysMonitor/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TraySysMonitor - CPU temperature and usage in the Windows taskbar">
+  <meta name="twitter:description" content="Lightweight Windows 10/11 monitor: real-time CPU temperature and CPU usage in the tray.">
+  <meta name="twitter:image" content="https://marcosjuniorpassarella.github.io/TraySysMonitor/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TraySysMonitor",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "1.1.0",
+    "description": "Lightweight CPU temperature and CPU usage monitor for the Windows system tray.",
+    "url": "https://marcosjuniorpassarella.github.io/TraySysMonitor/en/",
+    "downloadUrl": "https://github.com/marcosJuniorPassarella/TraySysMonitor/releases/latest/download/TraySysMonitor.exe",
+    "screenshot": "https://marcosjuniorpassarella.github.io/TraySysMonitor/icon-preview.png",
+    "image": "https://marcosjuniorpassarella.github.io/TraySysMonitor/og-image.png",
+    "license": "https://github.com/marcosJuniorPassarella/TraySysMonitor/blob/main/LICENSE",
+    "author": {
+      "@type": "Person",
+      "name": "Marcos Júnior Passarella",
+      "url": "https://github.com/marcosJuniorPassarella"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How to see CPU temperature in the Windows 11 taskbar?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Install TraySysMonitor. It shows CPU temperature as digits and CPU usage as a bar in the tray icon. If the icon is hidden, enable it in Settings > Personalization > Taskbar > Other system tray icons." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does TraySysMonitor need administrator rights or a driver?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. It reads the ACPI thermal zone exposed by Windows through WMI and CPU time through GetSystemTimes, with no driver, service, or administrator privileges." }
+      },
+      {
+        "@type": "Question",
+        "name": "How much RAM and CPU does TraySysMonitor use?",
+        "acceptedAnswer": { "@type": "Answer", "text": "About 7 MB resident after the automatic trim (roughly 23 MB private) and about 0% CPU, measured on a Ryzen 5 5500U running Windows 11." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does TraySysMonitor work on Windows 10?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. It targets Windows 10 and Windows 11." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I start TraySysMonitor with Windows?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Right-click the tray icon and check Iniciar com o Windows (Start with Windows). The install.ps1 script also configures it automatically." }
+      },
+      {
+        "@type": "Question",
+        "name": "How is it different from HWiNFO, Core Temp, or Rainmeter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Those tools offer many more sensors, graphs, and customization. TraySysMonitor does one thing with minimal resources: temperature and CPU usage in a single icon, meant to run all day." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../">TraySysMonitor</a>
+    <nav aria-label="Main navigation">
+      <a href="https://github.com/marcosJuniorPassarella/TraySysMonitor">GitHub</a>
+      <a href="https://github.com/marcosJuniorPassarella/TraySysMonitor/releases/latest">Downloads</a>
+      <a href="../" hreflang="pt-BR" lang="pt-BR">Português</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>CPU temperature and usage in the Windows taskbar</h1>
+      <p class="lead">One icon, two real-time readings: <strong>CPU temperature</strong> as digits and <strong>CPU usage</strong> as a bar. Lightweight, no administrator, no driver.</p>
+      <p class="actions">
+        <a class="btn primary" href="https://github.com/marcosJuniorPassarella/TraySysMonitor/releases/latest/download/TraySysMonitor.exe">Download for free</a>
+        <a class="btn" href="https://github.com/marcosJuniorPassarella/TraySysMonitor">View on GitHub</a>
+      </p>
+      <img src="../icon-preview.png" width="580" height="194" alt="TraySysMonitor tray icon preview: temperature digits and a CPU usage bar">
+    </section>
+
+    <section>
+      <h2>What is TraySysMonitor?</h2>
+      <p>A portable Windows system monitor that lives in the taskbar notification area and shows processor temperature and CPU load without getting in the way. Great to leave running all day on laptops and desktops.</p>
+      <ul class="features">
+        <li><strong>Temperature as digits</strong>, color-coded by range (green, amber, red).</li>
+        <li><strong>CPU usage</strong> as a filled bar at the bottom of the icon.</li>
+        <li><strong>Tooltip</strong> with the exact values on hover.</li>
+        <li><strong>Menu</strong> to switch the main value, start with Windows, and exit.</li>
+        <li><strong>No administrator, no driver, no service, no network.</strong></li>
+        <li><strong>Measured footprint:</strong> about 0% CPU and 7 MB resident.</li>
+        <li>Light/dark theme and high-contrast support.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How to install</h2>
+      <ol>
+        <li>Download <a href="https://github.com/marcosJuniorPassarella/TraySysMonitor/releases/latest/download/TraySysMonitor.exe">TraySysMonitor.exe</a> and keep it in a permanent folder.</li>
+        <li>Run the file. No installation and no administrator permission required.</li>
+        <li>If the icon does not show, enable it in <strong>Settings &gt; Personalization &gt; Taskbar &gt; Other system tray icons</strong>.</li>
+        <li>To start with Windows: right-click the icon &gt; <strong>Iniciar com o Windows</strong>.</li>
+      </ol>
+      <p>Prefer to build from source? See the full instructions in the <a href="https://github.com/marcosJuniorPassarella/TraySysMonitor/blob/main/README.en.md#detailed-installation-building-from-source">README</a>.</p>
+    </section>
+
+    <section>
+      <h2>Specifications</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">Platform</th><td>Windows 10 and 11</td></tr>
+          <tr><th scope="row">Price</th><td>Free</td></tr>
+          <tr><th scope="row">License</th><td>MIT (open source)</td></tr>
+          <tr><th scope="row">Sensors</th><td>ACPI thermal zone temperature and CPU usage</td></tr>
+          <tr><th scope="row">Measured footprint</th><td>~0% CPU and ~7 MB resident</td></tr>
+          <tr><th scope="row">Install</th><td>Portable or script-based, no administrator</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>How to see CPU temperature in the Windows 11 taskbar?</summary>
+        <p>Install TraySysMonitor. It shows CPU temperature as digits and CPU usage as a bar in the tray icon. If the icon is hidden, enable it in Settings &gt; Personalization &gt; Taskbar &gt; Other system tray icons.</p>
+      </details>
+      <details>
+        <summary>Does it need administrator rights or a driver?</summary>
+        <p>No. It reads the ACPI thermal zone exposed by Windows through WMI and CPU time through GetSystemTimes, with no driver, service, or administrator privileges.</p>
+      </details>
+      <details>
+        <summary>How much RAM and CPU does it use?</summary>
+        <p>About 7 MB resident after the automatic trim (roughly 23 MB private) and about 0% CPU, measured on a Ryzen 5 5500U running Windows 11.</p>
+      </details>
+      <details>
+        <summary>Does it work on Windows 10?</summary>
+        <p>Yes. It targets Windows 10 and Windows 11.</p>
+      </details>
+      <details>
+        <summary>How do I start it with Windows?</summary>
+        <p>Right-click the tray icon and check <strong>Iniciar com o Windows</strong> (Start with Windows). The install.ps1 script also configures it automatically.</p>
+      </details>
+      <details>
+        <summary>How is it different from HWiNFO, Core Temp, or Rainmeter?</summary>
+        <p>Those tools offer many more sensors, graphs, and customization. TraySysMonitor does one thing with minimal resources: temperature and CPU usage in a single icon, meant to run all day.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>TraySysMonitor · MIT License · Not affiliated with Microsoft</p>
+    <p><a href="https://github.com/marcosJuniorPassarella/TraySysMonitor">GitHub</a> · <a href="https://github.com/marcosJuniorPassarella/TraySysMonitor/releases">Releases</a> · <a href="https://github.com/marcosJuniorPassarella/TraySysMonitor/blob/main/README.en.md">README</a></p>
+  </footer>
+</body>
+</html>
