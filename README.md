@@ -10,7 +10,7 @@ Monitor leve de **temperatura da CPU** e **uso de CPU** em tempo real, direto na
 
 ## Recursos
 
-- **Um único ícone 16x16** na bandeja: temperatura em dígitos + barra de uso de CPU.
+- **Um único ícone** na bandeja (16x16 em 100% de escala, proporcional em DPI maior): temperatura em dígitos + barra de uso de CPU.
 - **Tooltip** com os valores exatos ao passar o mouse (`CPU 12% | Temp 49°C`).
 - **Menu de contexto** (botão direito): alternar qual valor fica em destaque, ligar/desligar a inicialização com o Windows e sair.
 - **Sem administrador, sem driver, sem serviço e sem rede.**
@@ -33,12 +33,22 @@ Monitor leve de **temperatura da CPU** e **uso de CPU** em tempo real, direto na
 
 1. Baixe o [TraySysMonitor.exe](https://github.com/marcosJuniorPassarella/TraySysMonitor/releases/latest/download/TraySysMonitor.exe).
 2. Execute o arquivo (Windows 10/11; o .NET Framework 4.x já vem no sistema).
-3. Se o ícone não aparecer, ative-o em **Configurações > Personalização > Barra de tarefas > Ícones da bandeja do sistema**.
+3. Se o ícone não aparecer, ative-o em **Configurações > Personalização > Barra de tarefas > Ícones da bandeja do sistema** (Windows 11) ou **... > Selecionar quais ícones aparecem na barra de tarefas** (Windows 10).
 4. Para iniciar com o Windows: botão direito no ícone > **Iniciar com o Windows**.
 
 > O executável não tem assinatura digital; o SmartScreen pode pedir **Mais informações > Executar assim mesmo**.
 >
-> Guarde o executável em uma pasta permanente (evite a pasta Downloads) antes de ativar a inicialização com o Windows. Para desinstalar a versão rápida: desligue **Iniciar com o Windows** no menu, escolha **Sair** e apague o arquivo.
+> Guarde o executável em uma pasta permanente (por exemplo, `%LOCALAPPDATA%\TraySysMonitor`; evite a pasta Downloads) antes de ativar a inicialização com o Windows. Para desinstalar a versão rápida: desligue **Iniciar com o Windows** no menu, escolha **Sair** e apague o arquivo.
+
+### Verificar o download (opcional)
+
+Cada release publica também um arquivo `TraySysMonitor.exe.sha256`. Para conferir o executável baixado:
+
+```powershell
+(Get-FileHash .\TraySysMonitor.exe -Algorithm SHA256).Hash
+```
+
+Compare o resultado com o hash publicado na página da release.
 
 ## Instalação detalhada (compilando o código)
 
@@ -55,7 +65,7 @@ Sem Git: clique em **Code > Download ZIP**, extraia e abra o PowerShell na pasta
 
 ### 2. Abrir o PowerShell na pasta
 
-No Explorer, segure **Shift** e clique com o botão direito em um espaço vazio da pasta, escolha **"Abrir janela do PowerShell aqui"**. Ou:
+No Explorer, segure **Shift** e clique com o botão direito em um espaço vazio da pasta: no Windows 11 escolha **"Abrir no Terminal"**; no Windows 10, **"Abrir janela do PowerShell aqui"**. Outra opção é digitar `powershell` na barra de endereço do Explorer. Ou:
 
 ```powershell
 cd "C:\caminho\para\TraySysMonitor"
@@ -117,6 +127,8 @@ git pull
 
 O `install.ps1` encerra a instância antiga e inicia a nova.
 
+Quem usa a instalação rápida ou baixou o ZIP deve baixar novamente a versão mais recente na página de Releases e substituir o executável.
+
 ### Desinstalar
 
 ```powershell
@@ -142,7 +154,7 @@ Funciona, mas sem inicialização automática e sem promoção do ícone. Só um
 | `... não é reconhecido como nome de cmdlet` ou erro de execução de script | Política de execução do PowerShell | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` |
 | "O Windows protegeu seu PC" (SmartScreen) | Executável sem assinatura digital | **Mais informações > Executar assim mesmo** |
 | Antivírus alerta sobre o executável | Binário não assinado / heurística | Confira o código-fonte; adicione uma exceção se confiar |
-| Ícone não aparece na barra | Windows 11 esconde ícones novos | Ative em **Configurações > Personalização > Barra de tarefas > Ícones da bandeja** |
+| Ícone não aparece na barra | O Windows esconde ícones novos | Ative em **Configurações > Personalização > Barra de tarefas > Ícones da bandeja** (Windows 11) ou **... > Selecionar quais ícones aparecem na barra de tarefas** (Windows 10) |
 | Temperatura mostra `--` | Sensor ACPI/WMI indisponível | Veja `%LOCALAPPDATA%\TraySysMonitor\error.log`; reinicie o app |
 | Não abre uma segunda instância | Comportamento intencional | Use a instância já em execução |
 | CPU em 100% mostra `99` | Dois dígitos não cabem em 16x16 | A barra mostra 100%; o tooltip mostra o valor real |

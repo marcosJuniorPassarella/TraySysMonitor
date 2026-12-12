@@ -1,4 +1,4 @@
-﻿param([switch]$Preview)
+﻿param([switch]$Preview, [switch]$Symbols)
 
 $ErrorActionPreference = 'Stop'
 
@@ -18,7 +18,6 @@ $cscArgs = @(
     '/nologo',
     '/target:winexe',
     '/optimize+',
-    '/debug:pdbonly',
     '/codepage:65001',
     "/win32manifest:$root\app.manifest",
     "/out:$outDir\TraySysMonitor.exe",
@@ -26,6 +25,11 @@ $cscArgs = @(
     "$root\TraySysMonitor.cs",
     "$root\AssemblyInfo.cs"
 )
+if ($Symbols) {
+    $cscArgs += '/debug:pdbonly'
+} else {
+    $cscArgs += '/debug-'
+}
 if ($Preview) {
     $cscArgs += '/define:ICON_PREVIEW'
 }

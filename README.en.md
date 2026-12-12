@@ -10,7 +10,7 @@ A lightweight **CPU temperature** and **CPU usage** monitor in real time, right 
 
 ## Features
 
-- **A single 16x16 tray icon**: temperature as digits + a CPU usage bar.
+- **A single tray icon** (16x16 at 100% scaling, proportional at higher DPI): temperature as digits + a CPU usage bar.
 - **Tooltip** with the exact values on hover (`CPU 12% | Temp 49°C`).
 - **Context menu** (right-click): switch which value is highlighted, enable/disable start with Windows, and exit.
 - **No administrator, no driver, no service, and no network access.**
@@ -33,12 +33,22 @@ A lightweight **CPU temperature** and **CPU usage** monitor in real time, right 
 
 1. Download [TraySysMonitor.exe](https://github.com/marcosJuniorPassarella/TraySysMonitor/releases/latest/download/TraySysMonitor.exe).
 2. Run the file (Windows 10/11; .NET Framework 4.x is bundled with the OS).
-3. If the icon does not show, enable it in **Settings > Personalization > Taskbar > Other system tray icons**.
+3. If the icon does not show, enable it in **Settings > Personalization > Taskbar > Other system tray icons** (Windows 11) or **... > Select which icons appear on the taskbar** (Windows 10).
 4. To start with Windows: right-click the icon > **Iniciar com o Windows**.
 
 > The executable is not digitally signed; SmartScreen may ask for **More info > Run anyway**.
 >
-> Keep the executable in a permanent folder (not Downloads) before enabling start with Windows. To uninstall the quick version: turn off **Iniciar com o Windows** in the menu, choose **Sair** (Exit), and delete the file.
+> Keep the executable in a permanent folder (for example, `%LOCALAPPDATA%\TraySysMonitor`; not Downloads) before enabling start with Windows. To uninstall the quick version: turn off **Iniciar com o Windows** in the menu, choose **Sair** (Exit), and delete the file.
+
+### Verify the download (optional)
+
+Each release also publishes a `TraySysMonitor.exe.sha256` file. To check the downloaded executable:
+
+```powershell
+(Get-FileHash .\TraySysMonitor.exe -Algorithm SHA256).Hash
+```
+
+Compare the result with the hash published on the release page.
 
 ## Detailed installation (building from source)
 
@@ -55,7 +65,7 @@ Without Git: click **Code > Download ZIP**, extract it, and open PowerShell in t
 
 ### 2. Open PowerShell in the folder
 
-In Explorer, hold **Shift**, right-click an empty area of the folder, and choose **"Open PowerShell window here"**. Or:
+In Explorer, hold **Shift**, right-click an empty area of the folder: on Windows 11 choose **"Open in Terminal"**; on Windows 10, **"Open PowerShell window here"**. You can also type `powershell` in the Explorer address bar. Or:
 
 ```powershell
 cd "C:\path\to\TraySysMonitor"
@@ -119,6 +129,8 @@ git pull
 
 `install.ps1` stops the old instance and starts the new one.
 
+Quick-install and ZIP users should download the latest version again from the Releases page and replace the executable.
+
 ### Uninstall
 
 ```powershell
@@ -144,7 +156,7 @@ It works, but without auto-start and without tray icon promotion. Only one insta
 | `... is not recognized as a cmdlet` or script execution error | PowerShell execution policy | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` |
 | "Windows protected your PC" (SmartScreen) | Unsigned executable | **More info > Run anyway** |
 | Antivirus flags the executable | Unsigned binary / heuristic | Review the source; add an exception if you trust it |
-| Icon does not show in the taskbar | Windows 11 hides new icons | Enable it in **Settings > Personalization > Taskbar > Other system tray icons** |
+| Icon does not show in the taskbar | Windows hides new icons | Enable it in **Settings > Personalization > Taskbar > Other system tray icons** (Windows 11) or **... > Select which icons appear on the taskbar** (Windows 10) |
 | Temperature shows `--` | ACPI/WMI sensor unavailable | Check `%LOCALAPPDATA%\TraySysMonitor\error.log`; restart the app |
 | A second instance does not open | Intentional behavior | Use the running instance |
 | 100% CPU shows `99` | Two digits do not fit in 16x16 | The bar shows 100%; the tooltip shows the exact value |

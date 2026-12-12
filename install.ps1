@@ -17,10 +17,6 @@ if ($old) {
 
 New-Item -ItemType Directory -Force -Path $destDir | Out-Null
 Copy-Item $source $destExe -Force
-$sourcePdb = Join-Path $PSScriptRoot 'bin\TraySysMonitor.pdb'
-if (Test-Path $sourcePdb) {
-    Copy-Item $sourcePdb (Join-Path $destDir 'TraySysMonitor.pdb') -Force
-}
 
 $runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 Set-ItemProperty -Path $runKey -Name 'TraySysMonitor' -Value ('"' + $destExe + '"')
@@ -32,17 +28,20 @@ if ($process.HasExited) {
 }
 
 # Promove o ícone para a área visível da barra de tarefas (Windows 11 esconde novos ícones).
-$deadline = (Get-Date).AddSeconds(15)
+$notifySettings = 'HKCU:\Control Panel\NotifyIconSettings'
 $promoted = $false
-while ((Get-Date) -lt $deadline -and -not $promoted) {
-    $entry = Get-ChildItem 'HKCU:\Control Panel\NotifyIconSettings' -ErrorAction SilentlyContinue |
-        Where-Object { (Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).ExecutablePath -eq $destExe } |
-        Select-Object -First 1
-    if ($entry) {
-        Set-ItemProperty $entry.PSPath -Name IsPromoted -Value 1 -Type DWord
-        $promoted = $true
-    } else {
-        Start-Sleep -Milliseconds 500
+if (Test-Path $notifySettings) {
+    $deadline = (Get-Date).AddSeconds(15)
+    while ((Get-Date) -lt $deadline -and -not $promoted) {
+        $entry = Get-ChildItem $notifySettings -ErrorAction SilentlyContinue |
+            Where-Object { (Get-ItemProperty $_.PSPath -ErrorAction SilentlyContinue).ExecutablePath -eq $destExe } |
+            Select-Object -First 1
+        if ($entry) {
+            Set-ItemProperty $entry.PSPath -Name IsPromoted -Value 1 -Type DWord
+            $promoted = $true
+        } else {
+            Start-Sleep -Milliseconds 500
+        }
     }
 }
 
@@ -50,6 +49,8 @@ Write-Host "Instalado em: $destExe"
 Write-Host "Inicialização automática: $runKey\TraySysMonitor"
 if ($promoted) {
     Write-Host "Ícone promovido na barra de tarefas."
+} elseif (-not (Test-Path $notifySettings)) {
+    Write-Host "Ative o ícone em Configurações > Personalização > Barra de tarefas > Selecionar quais ícones aparecem na barra de tarefas."
 } else {
-    Write-Warning "Não consegui promover o ícone. Ative em Configurações > Personalização > Barra de tarefas > Ícones da bandeja."
+    Write-Warning "Não consegui promover o ícone. Ative em Configurações > Personalização > Barra de tarefas > Ícones da bandeja do sistema."
 }
