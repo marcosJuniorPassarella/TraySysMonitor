@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Continue'
+﻿$ErrorActionPreference = 'Continue'
 
 $process = Get-Process TraySysMonitor -ErrorAction SilentlyContinue
 if ($process) {

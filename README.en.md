@@ -37,6 +37,8 @@ A lightweight **CPU temperature** and **CPU usage** monitor in real time, right 
 4. To start with Windows: right-click the icon > **Iniciar com o Windows**.
 
 > The executable is not digitally signed; SmartScreen may ask for **More info > Run anyway**.
+>
+> Keep the executable in a permanent folder (not Downloads) before enabling start with Windows. To uninstall the quick version: turn off **Iniciar com o Windows** in the menu, choose **Sair** (Exit), and delete the file.
 
 ## Detailed installation (building from source)
 

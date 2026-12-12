@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $source = Join-Path $PSScriptRoot 'bin\TraySysMonitor.exe'
 if (-not (Test-Path $source)) {

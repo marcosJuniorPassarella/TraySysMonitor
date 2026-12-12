@@ -37,6 +37,8 @@ Monitor leve de **temperatura da CPU** e **uso de CPU** em tempo real, direto na
 4. Para iniciar com o Windows: botão direito no ícone > **Iniciar com o Windows**.
 
 > O executável não tem assinatura digital; o SmartScreen pode pedir **Mais informações > Executar assim mesmo**.
+>
+> Guarde o executável em uma pasta permanente (evite a pasta Downloads) antes de ativar a inicialização com o Windows. Para desinstalar a versão rápida: desligue **Iniciar com o Windows** no menu, escolha **Sair** e apague o arquivo.
 
 ## Instalação detalhada (compilando o código)
 

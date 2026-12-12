@@ -1,4 +1,4 @@
-param([switch]$Preview)
+﻿param([switch]$Preview)
 
 $ErrorActionPreference = 'Stop'
 
@@ -19,6 +19,7 @@ $cscArgs = @(
     '/target:winexe',
     '/optimize+',
     '/debug:pdbonly',
+    '/codepage:65001',
     "/win32manifest:$root\app.manifest",
     "/out:$outDir\TraySysMonitor.exe",
     '/reference:System.dll,System.Drawing.dll,System.Windows.Forms.dll,System.Management.dll',
